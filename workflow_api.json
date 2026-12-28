@@ -2,7 +2,7 @@
   "1": {
     "inputs": {
       "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
-      "weight_dtype": "fp16"
+      "weight_dtype": "default"
     },
     "class_type": "UNETLoader"
   },
