@@ -1,16 +1,37 @@
 {
+  "1": {
+    "inputs": {
+      "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
+      "weight_dtype": "fp16"
+    },
+    "class_type": "UNETLoader"
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
   "6": {
     "inputs": {
       "text": "test prompt",
-      "clip": ["11", 1]
+      "clip": ["2", 0]
     },
     "class_type": "CLIPTextEncode"
   },
-  "11": {
+  "7": {
     "inputs": {
-      "ckpt_name": "wan2.2_ti2v_5B_fp16.safetensors"
+      "text": "bad quality, blurry",
+      "clip": ["2", 0]
     },
-    "class_type": "CheckpointLoaderSimple"
+    "class_type": "CLIPTextEncode"
   },
   "13": {
     "inputs": {
@@ -20,7 +41,7 @@
     },
     "class_type": "EmptyLatentImage"
   },
-  "3": {
+  "4": {
     "inputs": {
       "seed": 0,
       "steps": 20,
@@ -28,24 +49,17 @@
       "sampler_name": "euler",
       "scheduler": "normal",
       "denoise": 1,
-      "model": ["11", 0],
+      "model": ["1", 0],
       "positive": ["6", 0],
       "negative": ["7", 0],
       "latent_image": ["13", 0]
     },
     "class_type": "KSampler"
   },
-  "7": {
-    "inputs": {
-      "text": "bad quality, blurry",
-      "clip": ["11", 1]
-    },
-    "class_type": "CLIPTextEncode"
-  },
   "8": {
     "inputs": {
-      "samples": ["3", 0],
-      "vae": ["11", 2]
+      "samples": ["4", 0],
+      "vae": ["3", 0]
     },
     "class_type": "VAEDecode"
   },
